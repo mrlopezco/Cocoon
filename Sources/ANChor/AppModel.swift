@@ -22,6 +22,7 @@ final class AppModel: ObservableObject {
     @Published var batteryRight = -1
     @Published var batteryCase = -1
     @Published var effectiveBattery = -1
+    @Published var isCharging = false
     @Published var eq = EQBands()
     @Published var hasEQ = false
     @Published var deviceInfo = DeviceInfo()
@@ -97,6 +98,7 @@ final class AppModel: ObservableObject {
         batteryRight = bose.batteryRight
         batteryCase = bose.batteryCase
         effectiveBattery = bose.effectiveBatteryPercent
+        isCharging = bose.isCharging
         eq = bose.eq
         hasEQ = bose.hasEQ
         deviceInfo = bose.deviceInfo

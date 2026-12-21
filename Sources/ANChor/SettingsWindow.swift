@@ -429,7 +429,7 @@ private struct PreferencesSettingsPage: View {
                 prefsRow(
                     symbol: "battery.75",
                     title: "Show Battery",
-                    detail: "Display headphone charge next to the menu bar icon."
+                    detail: "Display headphone charge next to the menu bar icon, with a bolt while charging."
                 ) {
                     Toggle("", isOn: $model.showBatteryInBar)
                         .labelsHidden()
@@ -636,6 +636,9 @@ private struct DeviceInfoSettingsPage: View {
                         infoRow("Left", model.batteryLeft >= 0 ? "\(model.batteryLeft)%" : "—")
                         infoRow("Right", model.batteryRight >= 0 ? "\(model.batteryRight)%" : "—")
                         infoRow("Case", model.batteryCase >= 0 ? "\(model.batteryCase)%" : "—")
+                    }
+                    if model.isConnected {
+                        infoRow("Charger", model.isCharging ? "Connected" : "Unplugged")
                     }
                 }
 

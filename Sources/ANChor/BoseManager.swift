@@ -34,6 +34,8 @@ final class BoseManager: NSObject, IOBluetoothRFCOMMChannelDelegate {
     var batteryLeft: Int = -1
     var batteryRight: Int = -1
     var batteryCase: Int = -1
+    /// From GET [2.5] ChargerDetect (`1` = charging). False when disconnected or the last GET failed.
+    var isCharging: Bool = false
     var deviceName: String = "Bose Device"
     var deviceInfo = DeviceInfo()
     var deviceInfoLoading = false
@@ -145,6 +147,7 @@ final class BoseManager: NSObject, IOBluetoothRFCOMMChannelDelegate {
             log("Closing existing RFCOMM before reconnect...")
             _ = ch.close()
             channel = nil
+            clearBatteryState()
             RunLoop.current.run(until: Date().addingTimeInterval(0.35))
         }
     }
@@ -275,6 +278,8 @@ final class BoseManager: NSObject, IOBluetoothRFCOMMChannelDelegate {
             log("batt: timeout")
         }
 
+        refreshChargerDetect()
+
         if let resp = sendAndWait(bmapPacket(fblock: 1, func_id: 7, op: 1)) {
             log("eq: \(resp.map { String(format: "%02x", $0) }.joined(separator: " "))")
             if resp.count >= 5 && resp[2] & 0x0F == 3 {
@@ -302,6 +307,7 @@ final class BoseManager: NSObject, IOBluetoothRFCOMMChannelDelegate {
         DispatchQueue.main.async { self.onUpdate?() }
         queryIdentityFields()
         queryExtendedDeviceFields()
+        refreshChargerDetect()
         deviceInfo.lastUpdated = Date()
         deviceInfoLoading = false
         log("deviceInfo refreshed")
@@ -457,6 +463,38 @@ final class BoseManager: NSObject, IOBluetoothRFCOMMChannelDelegate {
             batteryPrimary = Int(payload[0])
         }
         log("battery: primary=\(batteryPrimary) L=\(batteryLeft) R=\(batteryRight) C=\(batteryCase)")
+    }
+
+    /// GET [2.5] ChargerDetect — verified on QC Ultra 2 HP: `00` unplugged, `01` charging.
+    private func refreshChargerDetect() {
+        guard let resp = sendAndWait(bmapPacket(fblock: 2, func_id: 5, op: 1)) else {
+            log("charger: timeout")
+            // A failed poll must not keep advertising a prior charging state.
+            isCharging = false
+            return
+        }
+        let hex = resp.map { String(format: "%02x", $0) }.joined(separator: " ")
+        let op = resp.count >= 3 ? resp[2] & 0x0F : 0xFF
+        if op == 4 {
+            log("charger: unsupported raw=\(hex)")
+            isCharging = false
+            return
+        }
+        guard op == 3, resp.count >= 5 else {
+            log("charger: unexpected raw=\(hex)")
+            isCharging = false
+            return
+        }
+        isCharging = resp[4] != 0
+        log("charger: \(isCharging ? "charging" : "unplugged") raw=\(hex)")
+    }
+
+    private func clearBatteryState() {
+        batteryPrimary = -1
+        batteryLeft = -1
+        batteryRight = -1
+        batteryCase = -1
+        isCharging = false
     }
 
     private func parseEQPayload(_ payload: [UInt8]) {
@@ -662,10 +700,7 @@ final class BoseManager: NSObject, IOBluetoothRFCOMMChannelDelegate {
                 _ = channel?.close()
                 channel = nil
             }
-            batteryPrimary = -1
-            batteryLeft = -1
-            batteryRight = -1
-            batteryCase = -1
+            clearBatteryState()
             hasEQ = false
             // Keep suppress flag until rfcommChannelClosed (if it fires after close),
             // or clear now if the channel already dropped during sendAndWait.
@@ -684,10 +719,7 @@ final class BoseManager: NSObject, IOBluetoothRFCOMMChannelDelegate {
         stopReconnectTimer()
         _ = channel?.close()
         channel = nil
-        batteryPrimary = -1
-        batteryLeft = -1
-        batteryRight = -1
-        batteryCase = -1
+        clearBatteryState()
         hasEQ = false
         DispatchQueue.main.async { self.onUpdate?() }
     }
@@ -728,6 +760,7 @@ final class BoseManager: NSObject, IOBluetoothRFCOMMChannelDelegate {
     func rfcommChannelClosed(_ rfcommChannel: IOBluetoothRFCOMMChannel!) {
         log("CLOSED")
         channel = nil
+        clearBatteryState()
         stopPollTimer()
         if suppressReconnectAfterPowerOff {
             log("Skipping auto-reconnect after powerOff")

@@ -25,10 +25,10 @@ ANChor is a lightweight macOS app that sits in the menu bar and lets you switch 
 - **Noise Level slider** — blend between cancellation and transparency (0–10)
 - **Spatial Audio** — Bose Immersion and Cinema modes
 - **Equalizer** — quick presets (Flat, Bass Boost, Podcast, Bright), a drag-to-tune curve, and two named custom slots
-- **Battery in the menu bar** — headphones show one %, earbuds show left / right / case
+- **Battery in the menu bar** — headphones show one %, earbuds show left / right / case; a green bolt appears while charging
 - **Meetings → Noise Cancellation** — optional auto-switch when Zoom, Teams, Webex, or FaceTime is frontmost
 - **Launch at Login** — start ANChor when you sign in
-- **Low-battery alerts** — a notification when charge drops to 20% or below
+- **Low-battery alerts** — a notification when charge drops to 20% or below, unless the headphones are charging
 
 Settings live in a simple multi-page window: **Audio**, **Equalizer**, **Preferences**, **Device**, and **About**.
 

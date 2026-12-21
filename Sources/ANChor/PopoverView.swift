@@ -79,7 +79,7 @@ struct PopoverView: View {
             Spacer(minLength: 8)
 
             if !model.isPoweringOff, model.isConnected, model.effectiveBattery >= 0 {
-                batteryBadge(model.effectiveBattery)
+                batteryBadge(model.effectiveBattery, charging: model.isCharging)
             }
         }
     }
@@ -125,18 +125,28 @@ struct PopoverView: View {
         .lgCard()
     }
 
-    private func batteryBadge(_ percent: Int) -> some View {
-        InlineBatteryGauge(percent: percent)
-            .help("Battery \(percent)%")
-            .accessibilityLabel("Battery \(percent) percent")
+    private func batteryBadge(_ percent: Int, charging: Bool) -> some View {
+        HStack(spacing: 3) {
+            if charging {
+                Image(systemName: "bolt.fill")
+                    .font(.system(size: 9, weight: .bold))
+                    .foregroundStyle(LG.Battery.good)
+            }
+            InlineBatteryGauge(percent: percent, charging: charging)
+        }
+        .help(charging ? "Battery \(percent)%, charging" : "Battery \(percent)%")
+        .accessibilityLabel(
+            charging ? "Battery \(percent) percent, charging" : "Battery \(percent) percent"
+        )
     }
 }
 
 /// Compact outline battery with charge digits inside (SF `battery.*` fills hide the label).
 private struct InlineBatteryGauge: View {
     var percent: Int
+    var charging: Bool = false
 
-    private var tone: Color { LG.Battery.tone(for: percent) }
+    private var tone: Color { charging ? LG.Battery.good : LG.Battery.tone(for: percent) }
 
     var body: some View {
         HStack(spacing: 1.5) {

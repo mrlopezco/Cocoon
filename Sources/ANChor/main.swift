@@ -220,10 +220,42 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let button = statusItem.button else { return }
         button.image = barImage()
         if model.isConnected && model.effectiveBattery >= 0 && model.showBatteryInBar {
-            button.title = " \(model.effectiveBattery)%"
+            let text = " \(model.effectiveBattery)%"
+            if model.isCharging {
+                button.title = ""
+                button.attributedTitle = chargingBarTitle(percentText: text)
+            } else {
+                button.attributedTitle = NSAttributedString(string: "")
+                button.title = text
+            }
         } else {
+            button.attributedTitle = NSAttributedString(string: "")
             button.title = ""
         }
+    }
+
+    private func chargingBarTitle(percentText: String) -> NSAttributedString {
+        let green = NSColor.systemGreen
+        let font = NSFont.menuBarFont(ofSize: 0)
+        let result = NSMutableAttributedString()
+
+        if let bolt = NSImage(systemSymbolName: "bolt.fill", accessibilityDescription: "Charging") {
+            let config = NSImage.SymbolConfiguration(pointSize: font.pointSize - 1, weight: .semibold)
+                .applying(NSImage.SymbolConfiguration(hierarchicalColor: green))
+            let sized = bolt.withSymbolConfiguration(config) ?? bolt
+            sized.isTemplate = false
+            let attachment = NSTextAttachment()
+            attachment.image = sized
+            let y = (font.capHeight - sized.size.height) / 2
+            attachment.bounds = CGRect(x: 0, y: y, width: sized.size.width, height: sized.size.height)
+            result.append(NSAttributedString(attachment: attachment))
+        }
+
+        result.append(NSAttributedString(string: percentText, attributes: [
+            .foregroundColor: green,
+            .font: font,
+        ]))
+        return result
     }
 
     private func barImage() -> NSImage? {
@@ -306,7 +338,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             lowBatteryLatched = false
             return
         }
-        if level > 25 {
+        if model.isCharging || level > 25 {
             lowBatteryLatched = false
             return
         }
