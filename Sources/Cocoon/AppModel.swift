@@ -188,9 +188,9 @@ final class AppModel: ObservableObject {
         case .enabled:
             launchAtLoginHint = nil
         case .requiresApproval:
-            launchAtLoginHint = "Allow ANChor in System Settings → Login Items."
+            launchAtLoginHint = "Allow Cocoon in System Settings → Login Items."
         case .notFound:
-            launchAtLoginHint = "Launch at Login needs ANChor.app (use rebuild-and-run)."
+            launchAtLoginHint = "Launch at Login needs Cocoon.app (use rebuild-and-run)."
         case .notRegistered:
             launchAtLoginHint = nil
         @unknown default:

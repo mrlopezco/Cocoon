@@ -59,7 +59,7 @@ final class BoseManager: NSObject, IOBluetoothRFCOMMChannelDelegate {
     ]
 
     override init() {
-        let logPath = "/tmp/bosecontrol.log"
+        let logPath = "/tmp/cocoon.log"
         FileManager.default.createFile(atPath: logPath, contents: nil)
         logFile = FileHandle(forWritingAtPath: logPath)
         super.init()
@@ -81,7 +81,7 @@ final class BoseManager: NSObject, IOBluetoothRFCOMMChannelDelegate {
             RunLoop.current.add(port, forMode: .default)
             RunLoop.current.run()
         }
-        btThread?.name = "BoseControl-BT"
+        btThread?.name = "Cocoon-BT"
         btThread?.start()
         ready.wait()
     }

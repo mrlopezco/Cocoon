@@ -3,12 +3,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "ANChor",
+    name: "Cocoon",
     platforms: [.macOS(.v13)],
     targets: [
         .executableTarget(
-            name: "ANChor",
-            path: "Sources/ANChor",
+            name: "Cocoon",
+            path: "Sources/Cocoon",
             linkerSettings: [
                 .linkedFramework("IOBluetooth"),
                 .linkedFramework("Cocoa"),

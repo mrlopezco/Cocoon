@@ -1,6 +1,6 @@
 # Roadmap — possible features
 
-Ideas that fit ANChor’s menu-bar + BMAP scope. Not committed work; pick from here when planning a pass.
+Ideas that fit Cocoon’s menu-bar + BMAP scope. Not committed work; pick from here when planning a pass.
 
 Sources checked when expanding this list (Dec 2026): [bosectl](https://github.com/aaronsb/bosectl), [QuietDeck](https://github.com/m4rcelnoel/quietdeck), [quietrebellion](https://github.com/MadEyez/quietrebellion), [bose-rfcomm](https://github.com/kaledcorona/bose-rfcomm) (vendor BMAP names), and related desktop tools (devices.bayfield.dev, Juice). Prefer features that stay local, unauthenticated SETGET/START, and snappy in the menu bar.
 
@@ -27,7 +27,7 @@ Already mirrored read-only in Settings → Device for several of these; the gap 
 - **Favorites** — which modes the headset long-press cycles (`[31.8]`); quietrebellion notes writes may Runtime-error without auth on some FW
 - **Media transport** — play / pause / skip via `[5.3]` when an A2DP stream is active (ERROR 06 without stream)
 - **Volume** — `[5.5]` where the model supports it (speakers/older paths more than QC Ultra 2 HP)
-- **Unsolicited status** — investigate Notification block `[9.x]` so headset-button mode changes push into ANChor without waiting for the 15s poll (QuietDeck still polls today)
+- **Unsolicited status** — investigate Notification block `[9.x]` so headset-button mode changes push into Cocoon without waiting for the 15s poll (QuietDeck still polls today)
 - **Capability probe** — bose-rfcomm-style “what does this device support?” instead of hardcoding wolverine-only addresses (helps buds / QC45 / NC700)
 
 ## Automation & UX

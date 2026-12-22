@@ -187,7 +187,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 backing: .buffered,
                 defer: false
             )
-            window.title = "ANChor Settings"
+            window.title = "Cocoon Settings"
             window.contentViewController = hosting
             window.isReleasedWhenClosed = false
             window.center()
@@ -263,13 +263,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let accessibility: String
         if !model.isConnected {
             name = "headphones.slash"
-            accessibility = "ANChor — not connected"
+            accessibility = "Cocoon — not connected"
         } else if model.showModeInBar {
             name = model.listeningSymbol
-            accessibility = "ANChor — \(model.listeningLabel)"
+            accessibility = "Cocoon — \(model.listeningLabel)"
         } else {
             name = "headphones"
-            accessibility = "ANChor — \(model.listeningLabel)"
+            accessibility = "Cocoon — \(model.listeningLabel)"
         }
         let img = NSImage(systemSymbolName: name, accessibilityDescription: accessibility)
         img?.isTemplate = true
@@ -349,10 +349,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
         let content = UNMutableNotificationContent()
-        content.title = "ANChor"
+        content.title = "Cocoon"
         content.body = "\(bose.deviceName) battery at \(level)%"
         content.sound = .default
-        let req = UNNotificationRequest(identifier: "anchor.low-battery", content: content, trigger: nil)
+        let req = UNNotificationRequest(identifier: "cocoon.low-battery", content: content, trigger: nil)
         UNUserNotificationCenter.current().add(req) { [weak self] error in
             if let error {
                 self?.bose.log("Low battery notify error: \(error.localizedDescription)")

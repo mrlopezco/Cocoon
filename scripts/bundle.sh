@@ -1,14 +1,14 @@
 #!/bin/bash
 set -e
 
-echo "🔨 Building ANChor..."
+echo "🔨 Building Cocoon..."
 swift build -c release
 
-APP="ANChor.app"
+APP="Cocoon.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
 mkdir -p "$APP/Contents/Resources"
-cp .build/release/ANChor "$APP/Contents/MacOS/ANChor"
+cp .build/release/Cocoon "$APP/Contents/MacOS/Cocoon"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 if [[ -f "$ROOT/Resources/AppIcon.icns" ]]; then
@@ -21,13 +21,13 @@ cat > "$APP/Contents/Info.plist" << 'XML'
 <plist version="1.0">
 <dict>
     <key>CFBundleExecutable</key>
-    <string>ANChor</string>
+    <string>Cocoon</string>
     <key>CFBundleIdentifier</key>
-    <string>com.anchor.app</string>
+    <string>com.lopezcoll.cocoon</string>
     <key>CFBundleName</key>
-    <string>ANChor</string>
+    <string>Cocoon</string>
     <key>CFBundleDisplayName</key>
-    <string>ANChor</string>
+    <string>Cocoon</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleVersion</key>
@@ -41,7 +41,7 @@ cat > "$APP/Contents/Info.plist" << 'XML'
     <key>LSUIElement</key>
     <true/>
     <key>NSBluetoothAlwaysUsageDescription</key>
-    <string>ANChor needs Bluetooth to communicate with your Bose headphones or earbuds for noise control.</string>
+    <string>Cocoon needs Bluetooth to communicate with your Bose headphones or earbuds for noise control.</string>
 </dict>
 </plist>
 XML

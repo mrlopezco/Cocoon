@@ -1,8 +1,8 @@
 ---
-description: Rebuild and relaunch ANChor after finishing app development work
+description: Rebuild and relaunch Cocoon after finishing app development work
 alwaysApply: true
 ---
 
 # Rebuild after development
 
-When finishing work that changes the ANChor app (Swift sources, Package.swift, scripts that affect the binary/bundle), run `./scripts/rebuild-and-run.sh` from the repo root before wrapping up so the user gets the new build. Only skip launch with `--no-open` when explicitly verifying build-only. See `AGENTS.md` and `docs/build-and-test.md`.
+When finishing work that changes the Cocoon app (Swift sources, Package.swift, scripts that affect the binary/bundle), run `./scripts/rebuild-and-run.sh` from the repo root before wrapping up so the user gets the new build. Only skip launch with `--no-open` when explicitly verifying build-only. See `AGENTS.md` and `docs/build-and-test.md`.

@@ -63,7 +63,7 @@ struct SettingsWindowView: View {
 
     private var sidebar: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("ANChor")
+            Text("Cocoon")
                 .font(.system(size: 13, weight: .semibold))
                 .padding(.horizontal, 16)
                 .padding(.top, 18)
@@ -423,7 +423,7 @@ private struct PreferencesSettingsPage: View {
     var body: some View {
         SettingsPageChrome(
             title: "Preferences",
-            subtitle: "How ANChor looks in the menu bar, what it automates, and how to reconnect."
+            subtitle: "How Cocoon looks in the menu bar, what it automates, and how to reconnect."
         ) {
             prefsSection("Menu Bar") {
                 prefsRow(
@@ -468,7 +468,7 @@ private struct PreferencesSettingsPage: View {
                 prefsRow(
                     symbol: "power",
                     title: "Launch at Login",
-                    detail: "Open ANChor when you sign in to this Mac."
+                    detail: "Open Cocoon when you sign in to this Mac."
                 ) {
                     Toggle(
                         "",
@@ -726,15 +726,15 @@ private struct AboutSettingsPage: View {
 
     var body: some View {
         SettingsPageChrome(
-            title: "About ANChor",
-            subtitle: "Menu bar control for Bose QuietComfort Ultra over BMAP."
+            title: "About Cocoon",
+            subtitle: "Unofficial menu bar control for Bose QuietComfort Ultra over BMAP."
         ) {
             VStack(spacing: 18) {
                 // Hero icon: Liquid Glass circle on macOS 26+, adaptive tinted rounded rect on macOS 13
                 heroIcon
 
                 VStack(spacing: 4) {
-                    Text("ANChor")
+                    Text("Cocoon")
                         .font(.system(size: 20, weight: .semibold))
                     Text("Version \(version)")
                         .font(.system(size: 12))
@@ -745,6 +745,7 @@ private struct AboutSettingsPage: View {
                     aboutRow("Protocol", "BMAP over Bluetooth RFCOMM channel 2")
                     aboutRow("Noise modes", "Noise Cancellation · Transparency · Off")
                     aboutRow("Also", "Spatial presets, EQ, CNC noise level")
+                    aboutRow("Affiliation", "Independent; not affiliated with Bose")
                 }
                 .padding(16)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -753,7 +754,7 @@ private struct AboutSettingsPage: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Acknowledgments")
                         .font(.system(size: 12, weight: .semibold))
-                    Text("BMAP knowledge from bosectl, quietdeck, and Bose-QuietComfort-Ultra-Protocol reverse-engineering work. ANChor is MIT licensed.")
+                    Text("Thank you to JimmyCalhoun for ANChor, the original menu-bar app, the first release pipeline, and the idea that Bose noise control belongs one click away on the Mac. Cocoon builds on that foundation. BMAP knowledge from bosectl, quietdeck, and Bose-QuietComfort-Ultra-Protocol reverse-engineering work. Cocoon is MIT licensed. Bose and QuietComfort are trademarks of Bose Corporation.")
                         .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)

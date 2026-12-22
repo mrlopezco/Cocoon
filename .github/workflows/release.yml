@@ -37,43 +37,49 @@ jobs:
 
       - name: Stamp version into Info.plist
         run: |
-          PLIST="ANChor.app/Contents/Info.plist"
+          PLIST="Cocoon.app/Contents/Info.plist"
           /usr/bin/plutil -replace CFBundleShortVersionString -string "${{ steps.version.outputs.version }}" "$PLIST"
           /usr/bin/plutil -replace CFBundleVersion           -string "${{ steps.version.outputs.version }}" "$PLIST"
           /usr/bin/plutil -p "$PLIST"
 
       - name: Ad-hoc codesign
-        run: codesign --sign - --deep --force --timestamp=none ANChor.app
+        run: codesign --sign - --deep --force --timestamp=none Cocoon.app
 
       - name: Verify signature
-        run: codesign --verify --deep --strict --verbose=2 ANChor.app
+        run: codesign --verify --deep --strict --verbose=2 Cocoon.app
 
       - name: Zip artifact
-        run: ditto -c -k --keepParent ANChor.app "ANChor-${{ steps.version.outputs.tag }}.zip"
+        run: ditto -c -k --keepParent Cocoon.app "Cocoon-${{ steps.version.outputs.tag }}.zip"
 
       - name: Compute checksum
-        run: shasum -a 256 "ANChor-${{ steps.version.outputs.tag }}.zip" | tee "ANChor-${{ steps.version.outputs.tag }}.zip.sha256"
+        run: shasum -a 256 "Cocoon-${{ steps.version.outputs.tag }}.zip" | tee "Cocoon-${{ steps.version.outputs.tag }}.zip.sha256"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.version.outputs.tag }}
-          name: ANChor ${{ steps.version.outputs.tag }}
+          name: Cocoon ${{ steps.version.outputs.tag }}
           generate_release_notes: true
           files: |
-            ANChor-${{ steps.version.outputs.tag }}.zip
-            ANChor-${{ steps.version.outputs.tag }}.zip.sha256
+            Cocoon-${{ steps.version.outputs.tag }}.zip
+            Cocoon-${{ steps.version.outputs.tag }}.zip.sha256
           body: |
+            ## Cocoon — Bose QuietComfort control for Mac
+
+            Unofficial menu bar control for Bose QuietComfort Ultra. Not affiliated with Bose Corporation.
+
+            Thank you to [JimmyCalhoun](https://github.com/JimmyCalhoun/ANChor) for ANChor, the original menu-bar app this project builds on.
+
             ## Install
 
-            1. Download `ANChor-${{ steps.version.outputs.tag }}.zip` below and unzip.
-            2. Move `ANChor.app` to `/Applications`.
-            3. **First launch:** right-click `ANChor.app` → **Open** → **Open** in the confirmation dialog.
+            1. Download `Cocoon-${{ steps.version.outputs.tag }}.zip` below and unzip.
+            2. Move `Cocoon.app` to `/Applications`.
+            3. **First launch:** right-click `Cocoon.app` → **Open** → **Open** in the confirmation dialog.
 
             The app is ad-hoc signed (not notarized), so macOS Gatekeeper requires this one-time bypass. After the first launch, it opens normally.
 
             ## Verify
 
             ```
-            shasum -a 256 -c ANChor-${{ steps.version.outputs.tag }}.zip.sha256
+            shasum -a 256 -c Cocoon-${{ steps.version.outputs.tag }}.zip.sha256
             ```
